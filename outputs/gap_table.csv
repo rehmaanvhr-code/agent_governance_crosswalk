@@ -1,0 +1,13 @@
+control,agent_specific_sources,general_only_sources,silent_sources,binding_law_covers_it
+Transparency to end users,1,1,3,in general terms
+Integrity of memory and context,2,2,1,in general terms
+Third party components and supply chain,2,2,1,in general terms
+Containment of cascading failures,3,0,2,no
+Human approval checkpoints,3,1,1,in general terms
+Logging of the execution chain,3,1,1,in general terms
+Monitoring while running,3,1,1,in general terms
+Testing before deployment,3,2,0,in general terms
+Limits on tools and permissions,4,0,1,no
+Agent identity bound to a human principal,4,0,1,no
+Control of delegation to sub agents,4,0,1,no
+Security of communication between agents,4,0,1,no

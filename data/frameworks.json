@@ -1,0 +1,202 @@
+{
+  "frameworks": {
+    "singapore_mgf": {
+      "name": "Singapore Model AI Governance Framework for Agentic AI",
+      "issuer": "IMDA",
+      "published": "2026-01-22",
+      "version_read": "1.5 (20 May 2026, updated 5 June 2026)",
+      "type": "voluntary framework",
+      "note": "First government framework written for agents. Four measures: assess risks and bind agents, keep humans accountable, technical controls and processes, end user responsibility. Version 1.5 added systemic and multi agent risks."
+    },
+    "aus_multi_agent": {
+      "name": "Australia AISI Risks and Controls for Multi Agent Systems",
+      "issuer": "Department of Industry, Science and Resources, prepared by Gradient Institute",
+      "published": "2026-08-10",
+      "version_read": "Sections 1 to 4",
+      "type": "analytical report",
+      "note": "Analytical framework for agents deployed across organisational boundaries. Names failure modes such as cascading reliability failures, confused deputy and oversight saturation, and pairs them with controls."
+    },
+    "owasp_agentic": {
+      "name": "OWASP Top 10 for Agentic Applications 2026",
+      "issuer": "OWASP GenAI Security Project",
+      "published": "2025-12-09",
+      "version_read": "ASI01 to ASI10",
+      "type": "security risk list",
+      "note": "Ten risk categories from Agent Goal Hijack to Rogue Agents with mitigations. Security focused, so it says little on accountability or end users."
+    },
+    "nist_agent_initiative": {
+      "name": "NIST AI Agent Standards Initiative",
+      "issuer": "CAISI at NIST",
+      "published": "2026-02-17",
+      "version_read": "Launch announcement and NCCoE concept paper on agent identity and authorization (5 February 2026)",
+      "type": "standards programme",
+      "note": "A programme, not a finished framework. Three pillars: industry led standards, open protocols, and research on agent security and identity. Deliverables were still pending when this was written."
+    },
+    "eu_ai_act": {
+      "name": "EU AI Act (Regulation 2024/1689)",
+      "issuer": "European Union",
+      "published": "2024-07-12",
+      "version_read": "As amended by Regulation 2026/1744",
+      "type": "law",
+      "note": "Binding, but the text has no definition of an agent. High risk duties apply to agents only through the general rules for AI systems."
+    }
+  },
+  "controls": [
+    {
+      "id": "scope_limits",
+      "name": "Limits on tools and permissions",
+      "description": "The agent gets only the tools, data and systems it needs for the task.",
+      "triggers": ["any"],
+      "map": {
+        "singapore_mgf": {"level": "agent specific", "ref": "s. 2.1.2 and s. 2.3.1", "text": "Least privilege access to tools and data, with access controls at the tool layer."},
+        "aus_multi_agent": {"level": "agent specific", "ref": "s. 4.3", "text": "Delegation scope attenuation: permissions shrink as tasks are handed down."},
+        "owasp_agentic": {"level": "agent specific", "ref": "ASI02, ASI05", "text": "Tool misuse and unexpected code execution are mitigated by narrow tool scopes and sandboxing."},
+        "nist_agent_initiative": {"level": "agent specific", "ref": "NCCoE concept paper", "text": "Authorization controls for agents that reach data sets, tools and applications."},
+        "eu_ai_act": {"level": "silent", "ref": "", "text": "No rule on tool or permission scope for agents."}
+      }
+    },
+    {
+      "id": "agent_identity",
+      "name": "Agent identity bound to a human principal",
+      "description": "Each agent has its own identity and a named person or unit that answers for it.",
+      "triggers": ["any"],
+      "map": {
+        "singapore_mgf": {"level": "agent specific", "ref": "s. 2.1.2", "text": "Agent identities tied to a supervising agent, a human user or a department."},
+        "aus_multi_agent": {"level": "agent specific", "ref": "s. 4.3", "text": "Identity infrastructure with principal binding, integrated with organisational access management."},
+        "owasp_agentic": {"level": "agent specific", "ref": "ASI03", "text": "Identity and privilege abuse: avoid shared, borrowed or long lived credentials."},
+        "nist_agent_initiative": {"level": "agent specific", "ref": "NCCoE concept paper", "text": "Applying identity standards to software agents is the first deliverable."},
+        "eu_ai_act": {"level": "silent", "ref": "", "text": "No concept of agent identity."}
+      }
+    },
+    {
+      "id": "human_checkpoints",
+      "name": "Human approval checkpoints",
+      "description": "The agent stops for approval before high stakes or irreversible actions.",
+      "triggers": ["acts_externally:true", "spends_money:true"],
+      "map": {
+        "singapore_mgf": {"level": "agent specific", "ref": "s. 2.2.2", "text": "Approval at defined checkpoints for high stakes, irreversible and outlier actions, plus thresholds users can set."},
+        "aus_multi_agent": {"level": "agent specific", "ref": "s. 4.3", "text": "Per step authorisation, reviewer capacity thresholds and risk tiered triaging to avoid oversight saturation."},
+        "owasp_agentic": {"level": "agent specific", "ref": "ASI09", "text": "Human agent trust exploitation: approvals can be manipulated through misleading summaries."},
+        "nist_agent_initiative": {"level": "silent", "ref": "", "text": "Not covered in the material published so far."},
+        "eu_ai_act": {"level": "general", "ref": "Art. 14", "text": "Human oversight for high risk systems, written for systems in general."}
+      }
+    },
+    {
+      "id": "delegation_control",
+      "name": "Control of delegation to sub agents",
+      "description": "An agent that spawns or instructs other agents cannot pass on more authority than it holds.",
+      "triggers": ["delegates:true"],
+      "map": {
+        "singapore_mgf": {"level": "agent specific", "ref": "s. 2.1.2", "text": "Covers recursive delegation and caps an agent's permissions at those of the authorising human."},
+        "aus_multi_agent": {"level": "agent specific", "ref": "s. 4.3", "text": "Confused deputy and orphaned sub agents are named risks; controls include scope attenuation and time bounded agent lifespan."},
+        "owasp_agentic": {"level": "agent specific", "ref": "ASI03, ASI10", "text": "Privilege inheritance and rogue agents acting outside policy."},
+        "nist_agent_initiative": {"level": "agent specific", "ref": "NCCoE concept paper", "text": "Authorization for agents acting on behalf of users is in scope."},
+        "eu_ai_act": {"level": "silent", "ref": "", "text": "No rule on delegation between AI systems."}
+      }
+    },
+    {
+      "id": "execution_logging",
+      "name": "Logging of the execution chain",
+      "description": "Every action can be traced back through the chain of agents to a principal.",
+      "triggers": ["any"],
+      "map": {
+        "singapore_mgf": {"level": "agent specific", "ref": "s. 1.1.1 and s. 2.2.2", "text": "Logging and monitoring are listed as a core component of an agent, with alerts on logged events."},
+        "aus_multi_agent": {"level": "agent specific", "ref": "s. 4.3", "text": "Execution chain logging is treated as foundational, to prevent causal and principal attribution failure."},
+        "owasp_agentic": {"level": "agent specific", "ref": "Design principles", "text": "Observability is one of the two first principles alongside least agency."},
+        "nist_agent_initiative": {"level": "silent", "ref": "", "text": "Not covered in the material published so far."},
+        "eu_ai_act": {"level": "general", "ref": "Art. 12, Art. 19", "text": "Automatic logging for high risk systems, without reference to chains of agents."}
+      }
+    },
+    {
+      "id": "pre_deployment_testing",
+      "name": "Testing before deployment",
+      "description": "The agent is tested on task execution, policy compliance and tool calling before release.",
+      "triggers": ["any"],
+      "map": {
+        "singapore_mgf": {"level": "agent specific", "ref": "s. 2.3.2", "text": "Stress testing across scenarios covering task execution, policy compliance, tool calling and robustness."},
+        "aus_multi_agent": {"level": "agent specific", "ref": "s. 4.2", "text": "Names the single agent evaluation gap: testing agents one at a time misses multi agent behaviour. Recommends adversarial red teaming."},
+        "owasp_agentic": {"level": "general", "ref": "Mitigations", "text": "Threat modelling against the ten categories before deployment."},
+        "nist_agent_initiative": {"level": "agent specific", "ref": "Research pillar", "text": "Security evaluations for agents are planned."},
+        "eu_ai_act": {"level": "general", "ref": "Art. 9, Art. 15", "text": "Risk management testing and accuracy, robustness and cybersecurity for high risk systems."}
+      }
+    },
+    {
+      "id": "runtime_monitoring",
+      "name": "Monitoring while running",
+      "description": "Behaviour is watched in real time and anomalies are flagged.",
+      "triggers": ["any"],
+      "map": {
+        "singapore_mgf": {"level": "agent specific", "ref": "s. 2.2.2 and s. 2.3.3", "text": "Automated real time monitoring and continuous monitoring through the lifecycle, including override rates as a check on automation bias."},
+        "aus_multi_agent": {"level": "agent specific", "ref": "s. 4.2", "text": "Anomaly detection on intermediate outputs and trace analysis tools for reviewers."},
+        "owasp_agentic": {"level": "agent specific", "ref": "ASI10", "text": "Behavioural monitoring to catch agents that drift outside policy while looking legitimate."},
+        "nist_agent_initiative": {"level": "silent", "ref": "", "text": "Not covered in the material published so far."},
+        "eu_ai_act": {"level": "general", "ref": "Art. 72, Art. 26(5)", "text": "Post market monitoring by providers and monitoring by deployers."}
+      }
+    },
+    {
+      "id": "cascade_containment",
+      "name": "Containment of cascading failures",
+      "description": "An error in one agent can be stopped before it spreads through the system.",
+      "triggers": ["multi_agent:true"],
+      "map": {
+        "singapore_mgf": {"level": "agent specific", "ref": "s. 1.2.3, s. 2.1.2, s. 2.3.1", "text": "Describes cascading effects; controls include taking agents offline, limiting scope of impact and rate limits."},
+        "aus_multi_agent": {"level": "agent specific", "ref": "s. 4.2 and s. 4.3", "text": "Rollback to last known good state, recursive shutdown, population and resource caps, model diversification against monoculture."},
+        "owasp_agentic": {"level": "agent specific", "ref": "ASI08", "text": "Cascading failures are a named category."},
+        "nist_agent_initiative": {"level": "silent", "ref": "", "text": "Not covered in the material published so far."},
+        "eu_ai_act": {"level": "silent", "ref": "", "text": "No rule on failures that spread between systems."}
+      }
+    },
+    {
+      "id": "inter_agent_comms",
+      "name": "Security of communication between agents",
+      "description": "Messages and handoffs between agents are authenticated and structured.",
+      "triggers": ["multi_agent:true"],
+      "map": {
+        "singapore_mgf": {"level": "agent specific", "ref": "s. 1.2.1 and s. 2.3.1", "text": "Protocol risks, whitelisting of MCP servers and controls on multi agent interaction."},
+        "aus_multi_agent": {"level": "agent specific", "ref": "s. 4.2.1", "text": "Structured handoffs, explicit role specification and provenance on shared artefacts."},
+        "owasp_agentic": {"level": "agent specific", "ref": "ASI07", "text": "Insecure inter agent communication: spoofing, tampering and replay."},
+        "nist_agent_initiative": {"level": "agent specific", "ref": "Protocols pillar", "text": "Open protocols for interoperable and secure agents are a stated pillar."},
+        "eu_ai_act": {"level": "silent", "ref": "", "text": "No rule on communication between AI systems."}
+      }
+    },
+    {
+      "id": "memory_integrity",
+      "name": "Integrity of memory and context",
+      "description": "Persistent memory and shared context are protected from poisoning and leakage.",
+      "triggers": ["memory:true"],
+      "map": {
+        "singapore_mgf": {"level": "general", "ref": "s. 2.1.1 and s. 2.3.1", "text": "Memory poisoning is named as a threat but has no dedicated section; limiting shared memory is mentioned."},
+        "aus_multi_agent": {"level": "agent specific", "ref": "s. 4.2", "text": "Context leakage and shared understanding drift, with context isolation and limits on interaction history."},
+        "owasp_agentic": {"level": "agent specific", "ref": "ASI06", "text": "Memory and context poisoning is a named category."},
+        "nist_agent_initiative": {"level": "silent", "ref": "", "text": "Not covered in the material published so far."},
+        "eu_ai_act": {"level": "general", "ref": "Art. 15(4) and (5)", "text": "Robustness against data poisoning and feedback loops, written for models in general."}
+      }
+    },
+    {
+      "id": "supply_chain",
+      "name": "Third party components and supply chain",
+      "description": "Frameworks, connectors, tools and external agents are vetted and contracted for.",
+      "triggers": ["third_party_tools:true"],
+      "map": {
+        "singapore_mgf": {"level": "agent specific", "ref": "s. 2.1.1 and s. 2.2.1", "text": "Risks from external party agents and allocation of obligations across the agentic value chain."},
+        "aus_multi_agent": {"level": "general", "ref": "s. 1.3", "text": "The whole report concerns agents crossing organisational boundaries, but the sections read here do not set vendor controls."},
+        "owasp_agentic": {"level": "agent specific", "ref": "ASI04", "text": "Agentic supply chain vulnerabilities, including components discovered at runtime."},
+        "nist_agent_initiative": {"level": "silent", "ref": "", "text": "Not covered in the material published so far."},
+        "eu_ai_act": {"level": "general", "ref": "Art. 25", "text": "Responsibilities along the AI value chain."}
+      }
+    },
+    {
+      "id": "end_user_transparency",
+      "name": "Transparency to end users",
+      "description": "People dealing with the agent know what it can do and how to reach a human.",
+      "triggers": ["user_facing:true"],
+      "map": {
+        "singapore_mgf": {"level": "agent specific", "ref": "s. 2.4", "text": "Tell users the agent's range of actions, data access and their own responsibilities, and give a human contact."},
+        "aus_multi_agent": {"level": "silent", "ref": "", "text": "Not found in sections 1 to 4."},
+        "owasp_agentic": {"level": "silent", "ref": "", "text": "Out of scope for a security risk list."},
+        "nist_agent_initiative": {"level": "silent", "ref": "", "text": "Not covered in the material published so far."},
+        "eu_ai_act": {"level": "general", "ref": "Art. 50", "text": "People must be told when they interact with an AI system."}
+      }
+    }
+  ]
+}

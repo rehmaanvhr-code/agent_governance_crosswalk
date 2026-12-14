@@ -1,0 +1,11 @@
+{
+  "name": "payments_dispute_agent",
+  "description": "Agent at a card network that reads a cardholder dispute, pulls transaction records, asks a merchant side agent for evidence and issues a provisional refund.",
+  "delegates": true,
+  "memory": true,
+  "multi_agent": true,
+  "user_facing": true,
+  "third_party_tools": true,
+  "acts_externally": true,
+  "spends_money": true
+}

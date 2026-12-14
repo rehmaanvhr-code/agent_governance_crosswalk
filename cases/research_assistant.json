@@ -1,0 +1,11 @@
+{
+  "name": "research_assistant",
+  "description": "Single agent that searches internal documents and drafts a summary for an analyst. It cannot send, buy or change anything.",
+  "delegates": false,
+  "memory": false,
+  "multi_agent": false,
+  "user_facing": false,
+  "third_party_tools": false,
+  "acts_externally": false,
+  "spends_money": false
+}

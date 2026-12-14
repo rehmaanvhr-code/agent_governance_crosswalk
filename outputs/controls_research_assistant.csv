@@ -1,0 +1,22 @@
+control_id,control,source,level,reference,what_it_says
+scope_limits,Limits on tools and permissions,Singapore Model AI Governance Framework for Agentic AI,agent specific,s. 2.1.2 and s. 2.3.1,"Least privilege access to tools and data, with access controls at the tool layer."
+scope_limits,Limits on tools and permissions,Australia AISI Risks and Controls for Multi Agent Systems,agent specific,s. 4.3,Delegation scope attenuation: permissions shrink as tasks are handed down.
+scope_limits,Limits on tools and permissions,OWASP Top 10 for Agentic Applications 2026,agent specific,"ASI02, ASI05",Tool misuse and unexpected code execution are mitigated by narrow tool scopes and sandboxing.
+scope_limits,Limits on tools and permissions,NIST AI Agent Standards Initiative,agent specific,NCCoE concept paper,"Authorization controls for agents that reach data sets, tools and applications."
+agent_identity,Agent identity bound to a human principal,Singapore Model AI Governance Framework for Agentic AI,agent specific,s. 2.1.2,"Agent identities tied to a supervising agent, a human user or a department."
+agent_identity,Agent identity bound to a human principal,Australia AISI Risks and Controls for Multi Agent Systems,agent specific,s. 4.3,"Identity infrastructure with principal binding, integrated with organisational access management."
+agent_identity,Agent identity bound to a human principal,OWASP Top 10 for Agentic Applications 2026,agent specific,ASI03,"Identity and privilege abuse: avoid shared, borrowed or long lived credentials."
+agent_identity,Agent identity bound to a human principal,NIST AI Agent Standards Initiative,agent specific,NCCoE concept paper,Applying identity standards to software agents is the first deliverable.
+execution_logging,Logging of the execution chain,Singapore Model AI Governance Framework for Agentic AI,agent specific,s. 1.1.1 and s. 2.2.2,"Logging and monitoring are listed as a core component of an agent, with alerts on logged events."
+execution_logging,Logging of the execution chain,Australia AISI Risks and Controls for Multi Agent Systems,agent specific,s. 4.3,"Execution chain logging is treated as foundational, to prevent causal and principal attribution failure."
+execution_logging,Logging of the execution chain,OWASP Top 10 for Agentic Applications 2026,agent specific,Design principles,Observability is one of the two first principles alongside least agency.
+execution_logging,Logging of the execution chain,EU AI Act (Regulation 2024/1689),general,"Art. 12, Art. 19","Automatic logging for high risk systems, without reference to chains of agents."
+pre_deployment_testing,Testing before deployment,Singapore Model AI Governance Framework for Agentic AI,agent specific,s. 2.3.2,"Stress testing across scenarios covering task execution, policy compliance, tool calling and robustness."
+pre_deployment_testing,Testing before deployment,Australia AISI Risks and Controls for Multi Agent Systems,agent specific,s. 4.2,Names the single agent evaluation gap: testing agents one at a time misses multi agent behaviour. Recommends adversarial red teaming.
+pre_deployment_testing,Testing before deployment,OWASP Top 10 for Agentic Applications 2026,general,Mitigations,Threat modelling against the ten categories before deployment.
+pre_deployment_testing,Testing before deployment,NIST AI Agent Standards Initiative,agent specific,Research pillar,Security evaluations for agents are planned.
+pre_deployment_testing,Testing before deployment,EU AI Act (Regulation 2024/1689),general,"Art. 9, Art. 15","Risk management testing and accuracy, robustness and cybersecurity for high risk systems."
+runtime_monitoring,Monitoring while running,Singapore Model AI Governance Framework for Agentic AI,agent specific,s. 2.2.2 and s. 2.3.3,"Automated real time monitoring and continuous monitoring through the lifecycle, including override rates as a check on automation bias."
+runtime_monitoring,Monitoring while running,Australia AISI Risks and Controls for Multi Agent Systems,agent specific,s. 4.2,Anomaly detection on intermediate outputs and trace analysis tools for reviewers.
+runtime_monitoring,Monitoring while running,OWASP Top 10 for Agentic Applications 2026,agent specific,ASI10,Behavioural monitoring to catch agents that drift outside policy while looking legitimate.
+runtime_monitoring,Monitoring while running,EU AI Act (Regulation 2024/1689),general,"Art. 72, Art. 26(5)",Post market monitoring by providers and monitoring by deployers.
